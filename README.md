@@ -6,7 +6,7 @@ endorsed by the module's makers.
 
 **Status, plainly:**
 * Built and tested on Linux with the tests listed below. The macOS build result is in the "Build result" section below.
-* **Not yet loaded in Logic. Not yet listened to. Nobody has compared it with the hardware.** The tests check that the code does what the circuit
+* **Confirmed by the owner (14 Oct 2026), first install in Logic:** it loads, has a Side Chain menu, sounds good to him, and the Frequency and Resonance controls feel good. **Not yet checked:** the three routing buttons, FM and Drive by ear, CPU in Logic. **Nobody has compared it with the hardware.** The tests check that the code does what the circuit
   *equations* (read off the drawing) say, and that the numbers worked out by hand from the drawing came out as calculated. They cannot say whether it sounds
   like the real module. That is for Bryn to judge by ear.
 * I read a hand-drawn-style schematic image, not a netlist. Where a reading was uncertain it is listed under "Guesses" below.
@@ -89,7 +89,7 @@ GitHub Actions on a macOS runner (`.github/workflows/build.yml`) builds a univer
 
 GitHub Actions run 38657211652: all 420 checks passed on the Mac runner, and the AU and VST3 are universal (x86_64 + arm64, minimum macOS 11.0).
 In the speed test, 10 s of audio through one stereo-linked unit took 0.49 s on the runner (about 5 % of one core).
-**Not checked:** loading in Logic on the M4 or the Intel Mac, MIDI/automation behaviour, and anything about how it sounds.
+**Not checked at that time:** loading in Logic, MIDI/automation behaviour, how it sounds. (The owner has since loaded it in Logic; see Status above.)
 
 ## Licence and credit
 
