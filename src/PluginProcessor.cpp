@@ -110,10 +110,17 @@ void UnofficialBladesProcessor::processBlock(juce::AudioBuffer<float>& buf, juce
 juce::AudioProcessorEditor* UnofficialBladesProcessor::createEditor() { return new BladesEditor(*this); }
 
 void UnofficialBladesProcessor::getStateInformation(juce::MemoryBlock& dest) {
-    if (auto xml = apvts.copyState().createXml()) copyXmlToBinary(*xml, dest);
+    auto state = apvts.copyState();
+    state.setProperty("zoom", zoom.load(), nullptr);       // the panel's size (a setting of the panel, not a control)
+    if (auto xml = state.createXml()) copyXmlToBinary(*xml, dest);
 }
 void UnofficialBladesProcessor::setStateInformation(const void* data, int size) {
-    if (auto xml = getXmlFromBinary(data, size)) if (xml->hasTagName(apvts.state.getType())) apvts.replaceState(juce::ValueTree::fromXml(*xml));
+    if (auto xml = getXmlFromBinary(data, size)) if (xml->hasTagName(apvts.state.getType())) {
+        auto vt = juce::ValueTree::fromXml(*xml);
+        if (vt.hasProperty("zoom")) setZoom((int) vt["zoom"]);   // projects saved before 0.2.0 have none: they stay at 100%
+        vt.removeProperty("zoom", nullptr);
+        apvts.replaceState(vt);
+    }
 }
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() { return new UnofficialBladesProcessor(); }

@@ -15,7 +15,7 @@ public:
     juce::AudioProcessorEditor* createEditor() override;
     bool hasEditor() const override { return true; }
 
-    const juce::String getName() const override { return "Unofficial Blades"; }
+    const juce::String getName() const override { return "Diptych Kerf"; }   // was "Unofficial Blades"; the plug-in codes are unchanged
     bool acceptsMidi() const override { return false; }
     bool producesMidi() const override { return false; }
     double getTailLengthSeconds() const override { return 3.0; }   // a resonant filter can ring (or self-oscillate) when the input stops
@@ -31,7 +31,15 @@ public:
 
     juce::AudioProcessorValueTreeState apvts;
 
+    // The panel's size (the Zoom menu), saved with the project (a setting of the panel, not a control). Index into kZooms.
+    static constexpr int kNumZooms = 5;
+    static constexpr float kZooms[kNumZooms] = { 0.75f, 1.0f, 1.25f, 1.5f, 2.0f };
+    static constexpr int kDefaultZoom = 1;        // 100%
+    int getZoom() const { return zoom.load(); }
+    void setZoom(int z) { zoom = juce::jlimit(0, kNumZooms - 1, z); }
+
 private:
+    std::atomic<int> zoom { kDefaultZoom };
     static juce::AudioProcessorValueTreeState::ParameterLayout createLayout();
     blades::Unit unit;
     // smoothed copies of the knobs (frequencies are smoothed on a log scale)

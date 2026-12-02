@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<STATE>
+  <PARAM id="drive1" value="0.4384092390537262"/>
+  <PARAM id="drive2" value="0.3080127537250519"/>
+  <PARAM id="fm1" value="-0.8265131115913391"/>
+  <PARAM id="fm2" value="-0.8558977246284485"/>
+  <PARAM id="freq1" value="5.817471981048584"/>
+  <PARAM id="freq2" value="22081.8671875"/>
+  <PARAM id="ingain" value="-11.11492824554443"/>
+  <PARAM id="io" value="1.0"/>
+  <PARAM id="level1" value="0.3189722299575806"/>
+  <PARAM id="level2" value="0.9779894948005676"/>
+  <PARAM id="link" value="0.0"/>
+  <PARAM id="morph1" value="0.7799187898635864"/>
+  <PARAM id="morph2" value="0.4555849134922028"/>
+  <PARAM id="offset" value="0.01120471954345703"/>
+  <PARAM id="outgain" value="-23.23630332946777"/>
+  <PARAM id="reso1" value="0.2273390740156174"/>
+  <PARAM id="reso2" value="0.7234652042388916"/>
+  <PARAM id="topo" value="0.5384958982467651"/>
+</STATE>
