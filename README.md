@@ -1,15 +1,44 @@
-# Unofficial Blades — AU / VST3 (experiment)
+# Diptych Kerf (was Unofficial Blades) — AU / VST3 (experiment)
 
 A software model of the **Blades dual multimode filter circuit**, built from its published schematic (`blades_v40`). There is no firmware in the
 hardware, so this is not a port of code: it is a model of the circuit, written from the drawing. Not a Mutable Instruments product, and not made or
-endorsed by the module's makers.
+endorsed by the module's makers. Renamed Diptych Kerf in 0.2.0 (2 Dec 2026); the plug-in codes (aufx / UBld / Ptdt) are unchanged, so projects that used
+Unofficial Blades find it under the new name. The GitHub repo keeps its old name.
 
-**Status, plainly:**
-* Built and tested on Linux with the tests listed below. The macOS build result is in the "Build result" section below.
-* **Confirmed by the owner (14 Oct 2026), first install in Logic:** it loads, has a Side Chain menu, sounds good to him, and the Frequency and Resonance controls feel good. **Not yet checked:** the three routing buttons, FM and Drive by ear, CPU in Logic. **Nobody has compared it with the hardware.** The tests check that the code does what the circuit
-  *equations* (read off the drawing) say, and that the numbers worked out by hand from the drawing came out as calculated. They cannot say whether it sounds
-  like the real module. That is for Bryn to judge by ear.
+**Status, plainly (2 Dec 2026):**
+* **0.2.0 (new look and name) was tested by the owner in Logic on the Intel Mac on 2 Dec 2026:** "works, looks and sounds good, no problems" (one overall
+  answer to the five-step list: install, old project, window and Zoom, routing / Link / knobs, sound and CPU). The Mac was not named in his reply and the M4
+  was not reported; the old-project step was not reported separately.
+* **Confirmed by the owner earlier (14 Oct and 29 Nov 2026, both Macs, 0.1.0):** loads, has a Side Chain menu, sounds good, Frequency and Resonance feel good,
+  the three routing buttons, FM from the sidechain, Drive, Topology and Link are fine, CPU 10 % or less. **Nobody has compared it with the hardware** (none
+  planned). The tests check that the code does what the circuit *equations* (read off the drawing) say, and that the numbers worked out by hand from the
+  drawing came out as calculated. They cannot say whether it sounds like the real module. That is for Bryn to judge by ear.
+* The sound code did not change in 0.2.0 (`BladesModel.h` and `processBlock` are as in 0.1.0; the 420 model tests pass on the Mac runner).
 * I read a hand-drawn-style schematic image, not a netlist. Where a reading was uncertain it is listed under "Guesses" below.
+
+## The panel (0.2.0)
+
+Black with gold hairlines, in framed sections (868 x 639 at 100%): **Sidechain FM** (FM 1, FM 2), **Filter 1** and **Filter 2** (Frequency, Resonance, Morph,
+Level, Drive each), **Gain** (Input, Output), **Link** (Link 2 to 1, Offset), **Topology**, **Routing** (the three input / output choices as a list) and
+**Notes** (the help text that used to sit at the foot of the old panel). Cream knob caps sit inside gold range arcs. Blue lamps are the only colour and mean
+"chosen" or "on". The title is in Marcellus between two ornament lines.
+
+Gold flow lines show what is true about the plug-in: FM 1 and FM 2 run to the Frequency knob of their own filter, and Offset runs up to Filter 2 (in the
+Frequency column). Topology and the Input / Output gains have no line on purpose: Topology changes both what Filter 2 hears and the mix output, and the
+gains act on both filters, so one line would be only half true. While Link is off, Offset is dimmed; while it is on, Frequency 2 is dimmed (as before).
+
+New: a **Zoom** menu (75% to 200%, top right), saved with the project as an extra entry (projects saved before 0.2.0 open at 100%). The knobs no longer have
+boxes to type a value into: drag, double-click to reset, hold Shift for fine moves; the value shows while you drag. Moving controls on the panel does not
+touch the control list: the 18 controls are the same ids, order, ranges and defaults as in 0.1.0.
+
+**Drawing:** the fixed artwork is drawn once into a stored picture (again only when the window opens, the zoom changes or Link is switched); the value
+texts are redrawn only when they change. Measured on the build machine: 0.2 ms against 2.6 ms for drawing the whole panel (0.4 ms against 4.7 ms at 200%).
+
+**Checked by `check/Check.cpp` (BladesCheck, 272 checks, runs on every push in a Linux job):** the control list against the one written by the 0.1.0 code;
+a project written by the real 0.1.0 code loads with every control as saved; state round trip with the zoom; the plug-in layer passes sound (stereo and mono)
+and survives random control moves; the title fits its area at every zoom (measured and in the drawn pixels); every control is on the panel inside one frame;
+every text fits (frame titles, knob names, values at the ends of each range, Routing, Link, Zoom menu, notes); the three Routing lines are centred in
+their frame (measured in the pixels); Link dims the right knobs; drawing cost. Pictures of the panel are published on the `panel-pictures` branch.
 
 ## Controls
 
@@ -83,13 +112,17 @@ The reference formulas in the tests use their own literal constants, so a wrong 
 ## Build
 
 GitHub Actions on a macOS runner (`.github/workflows/build.yml`) builds a universal (arm64 + x86_64, macOS 11+) AU and VST3, runs the tests, and packages
-`Unofficial-Blades-macOS` with an `INSTALL.txt`.
+`Diptych-Kerf-macOS` with an `INSTALL.txt` and the easy installer (which removes the old `Unofficial Blades.component`; delete the old `.vst3` by hand).
+A Linux job builds and runs BladesCheck.
 
 ## Build result (macOS runner)
 
-GitHub Actions run 38657211652: all 420 checks passed on the Mac runner, and the AU and VST3 are universal (x86_64 + arm64, minimum macOS 11.0).
+**0.2.0:** GitHub Actions run 46987477082 (commit b6417d3, 2 Dec 2026), both jobs green: 420 model checks and 272 BladesCheck checks passed; AU and VST3
+are universal (x86_64 + arm64, minimum macOS 11.0); AU identity aufx UBld Ptdt, name "particledots: Diptych Kerf". Tested in Logic on the Intel Mac (see Status).
+
+**0.1.0:** GitHub Actions run 38657211652: all 420 checks passed on the Mac runner, and the AU and VST3 are universal (x86_64 + arm64, minimum macOS 11.0).
 In the speed test, 10 s of audio through one stereo-linked unit took 0.49 s on the runner (about 5 % of one core).
-**Not checked at that time:** loading in Logic, MIDI/automation behaviour, how it sounds. (The owner has since loaded it in Logic; see Status above.)
+**Not checked at that time:** loading in Logic, MIDI/automation behaviour, how it sounds. (The owner has since tested it in Logic; see Status above.)
 
 ## Licence and credit
 
